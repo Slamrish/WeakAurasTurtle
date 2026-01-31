@@ -387,6 +387,7 @@ local buildTime = "@build-time@"
 local flavorFromToc = C_AddOns.GetAddOnMetadata("WeakAuras", "X-Flavor")
 local flavorFromTocToNumber = {
   Vanilla = 1,
+  Turtle = 1.5,  -- Turtle WoW: Vanilla-based Classic+ server
   TBC = 2,
   Wrath = 3,
   Cata = 4,
@@ -429,6 +430,11 @@ end
 -- save compatibility with old auras
 WeakAuras.IsClassic = WeakAuras.IsClassicEra
 
+---@return boolean result
+function WeakAuras.IsTurtleWoW()
+  return flavor == 1.5
+end
+
 function WeakAuras.IsTBC()
   return flavor == 2
 end
@@ -465,17 +471,17 @@ end
 
 ---@return boolean result
 function WeakAuras.IsClassicOrTBC()
-  return WeakAuras.IsClassicEra() or WeakAuras.IsTBC()
+  return WeakAuras.IsClassicEra() or WeakAuras.IsTurtleWoW() or WeakAuras.IsTBC()
 end
 
 ---@return boolean result
 function WeakAuras.IsClassicOrWrath()
-  return WeakAuras.IsClassicEra() or WeakAuras.IsWrathClassic()
+  return WeakAuras.IsClassicEra() or WeakAuras.IsTurtleWoW() or WeakAuras.IsWrathClassic()
 end
 
 ---@return boolean result
 function WeakAuras.IsClassicOrTBCOrWrath()
-  return WeakAuras.IsClassicEra() or WeakAuras.IsTBC() or WeakAuras.IsWrathClassic()
+  return WeakAuras.IsClassicEra() or WeakAuras.IsTurtleWoW() or WeakAuras.IsTBC() or WeakAuras.IsWrathClassic()
 end
 
 ---@return boolean result
@@ -485,17 +491,17 @@ end
 
 ---@return boolean result
 function WeakAuras.IsClassicOrCata()
-  return WeakAuras.IsClassicEra() or WeakAuras.IsCataClassic()
+  return WeakAuras.IsClassicEra() or WeakAuras.IsTurtleWoW() or WeakAuras.IsCataClassic()
 end
 
 ---@return boolean result
 function WeakAuras.IsClassicOrTBCOrWrathOrCata()
-  return WeakAuras.IsClassicEra() or WeakAuras.IsTBC() or WeakAuras.IsWrathClassic() or WeakAuras.IsCataClassic()
+  return WeakAuras.IsClassicEra() or WeakAuras.IsTurtleWoW() or WeakAuras.IsTBC() or WeakAuras.IsWrathClassic() or WeakAuras.IsCataClassic()
 end
 
 ---@return boolean result
 function WeakAuras.IsClassicOrTBCOrWrathOrCataOrMists()
-  return WeakAuras.IsClassicEra() or WeakAuras.IsTBC() or WeakAuras.IsWrathClassic() or WeakAuras.IsCataClassic() or WeakAuras.IsMists()
+  return WeakAuras.IsClassicEra() or WeakAuras.IsTurtleWoW() or WeakAuras.IsTBC() or WeakAuras.IsWrathClassic() or WeakAuras.IsCataClassic() or WeakAuras.IsMists()
 end
 
 ---@return boolean result
