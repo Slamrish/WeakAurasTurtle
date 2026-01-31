@@ -75,7 +75,7 @@ else
   Private.ExecEnv.GetSpecializationInfoForClassID = GetSpecializationInfoForClassID
 end
 
-if C_SpecializationInfo and C_SpecializationInfo.GetTalentInfo and not WeakAuras.IsClassicEra() then
+if C_SpecializationInfo and C_SpecializationInfo.GetTalentInfo and not WeakAuras.IsVanillaLike() then
   if WeakAuras.IsTBCOrWrathOrCata() then
     -- copy pasta from
     -- Interface/AddOns/Blizzard_DeprecatedSpecialization/

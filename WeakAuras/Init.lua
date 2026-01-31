@@ -435,6 +435,12 @@ function WeakAuras.IsTurtleWoW()
   return flavor == 1.5
 end
 
+---@return boolean result
+function WeakAuras.IsVanillaLike()
+  -- Returns true for Classic Era or Turtle WoW (both based on Vanilla 1.12)
+  return WeakAuras.IsClassicEra() or WeakAuras.IsTurtleWoW()
+end
+
 function WeakAuras.IsTBC()
   return flavor == 2
 end

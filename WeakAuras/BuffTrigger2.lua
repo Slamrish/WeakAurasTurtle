@@ -4298,7 +4298,7 @@ function BuffTrigger.InitMultiAura()
     multiAuraFrame:RegisterEvent("UNIT_TARGET")
     multiAuraFrame:RegisterEvent("UNIT_AURA")
     multiAuraFrame:RegisterEvent("PLAYER_TARGET_CHANGED")
-    if not WeakAuras.IsClassicEra() then
+    if not WeakAuras.IsVanillaLike() then
       multiAuraFrame:RegisterEvent("PLAYER_SOFT_ENEMY_CHANGED")
       multiAuraFrame:RegisterEvent("PLAYER_SOFT_FRIEND_CHANGED")
       multiAuraFrame:RegisterEvent("PLAYER_FOCUS_CHANGED")

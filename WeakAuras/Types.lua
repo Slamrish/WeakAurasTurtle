@@ -1271,7 +1271,7 @@ local target_unit_types = {
   softfriend = L["Soft Friend"]
 }
 
-if not WeakAuras.IsClassicEra() then
+if not WeakAuras.IsVanillaLike() then
   target_unit_types.focus = L["Focus"]
 end
 
@@ -3144,7 +3144,7 @@ end
 ---@type table
 Private.instance_difficulty_types = {}
 
-if not WeakAuras.IsClassicEra() then
+if not WeakAuras.IsVanillaLike() then
   -- Fill out instance_difficulty_types automatically.
   -- Unfortunately the names BLizzard gives are not entirely unique,
   -- so try hard to disambiguate them via the type, and if nothing works by
