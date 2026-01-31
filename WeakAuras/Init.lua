@@ -387,7 +387,7 @@ local buildTime = "@build-time@"
 local flavorFromToc = C_AddOns.GetAddOnMetadata("WeakAuras", "X-Flavor")
 local flavorFromTocToNumber = {
   Vanilla = 1,
-  Turtle = 1.5,  -- Turtle WoW: Vanilla-based Classic+ server
+  Turtle = 6,  -- Turtle WoW: Vanilla-based Classic+ server (using 6 to avoid conflicts)
   TBC = 2,
   Wrath = 3,
   Cata = 4,
@@ -432,7 +432,7 @@ WeakAuras.IsClassic = WeakAuras.IsClassicEra
 
 ---@return boolean result
 function WeakAuras.IsTurtleWoW()
-  return flavor == 1.5
+  return flavor == 6
 end
 
 ---@return boolean result
